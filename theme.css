@@ -1,0 +1,108 @@
+/*
+ * Harbor — a sample MindOs theme.
+ *
+ * Night: deep harbor navy, cool slate text, a warm lantern-amber accent.
+ * Day:   sea-salt paper, ink-blue text, a tide-teal accent.
+ *
+ * Rules this file follows (see the MindOs theme API):
+ *  - It only sets documented CSS variables. Class names and other variables
+ *    inside MindOs can change in any release; these can't without notice.
+ *  - Every block is keyed on <html data-scheme="dark|light">, the scheme
+ *    MindOs is actually showing ("follow system" already resolved). Written
+ *    as :root[data-scheme='…'], a rule weighs as much as MindOs's own
+ *    light/dark and accent rules and comes after them, so it wins. A plain
+ *    :root { … } would lose to them.
+ *  - Surfaces are set through --base-*. MindOs derives --canvas, --panel, …
+ *    from them, so the user's background tint (Style Studio) still works on
+ *    top of this theme.
+ *  - Style Studio's custom accent and per-element colors are inline styles:
+ *    they always win over a theme, as the user expects.
+ *  - Nothing is loaded from the network (MindOs blocks it anyway).
+ */
+
+/* ------------------------------------------------------------------ Night */
+:root[data-scheme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces, darkest (canvas) to most raised (panel-strong). */
+  --base-canvas: #0d1724;
+  --base-surface: #13202f;
+  --base-panel: #0f1b29;
+  --base-panel-soft: #172637;
+  --base-panel-strong: #1e3044;
+  --base-editor: #0b1520;
+
+  /* Text and lines. */
+  --app-text: #dbe4ee;
+  --muted-text: #8a9bb0;
+  --app-border: #253a50;
+  --app-accent: #f2b45a;
+
+  /* The writing column. */
+  --editor-text: #e3eaf2;
+  --editor-muted: #8fa1b6;
+  --editor-code: #13202f;
+  --editor-code-border: #26405a;
+
+  /* Code blocks: harbor lights on dark water. */
+  --code-header: #10202f;
+  --code-gutter: #4d6681;
+  --code-kw: #f2b45a;
+  --code-str: #9fd8b5;
+  --code-num: #f59e7c;
+  --code-comment: #5f7790;
+  --code-fn: #7cc4f5;
+  --code-type: #e7cf8a;
+  --code-attr: #86e0d9;
+  --code-punc: #9aaabd;
+  --code-var: #f28b9a;
+  --code-meta: #a9b8f5;
+
+  /* Calendar: keep the "now" line clearly visible against navy. */
+  --now-indicator: #ff6b6b;
+}
+
+/* -------------------------------------------------------------------- Day */
+:root[data-scheme='light'] {
+  color-scheme: light;
+
+  --base-canvas: #ece8df;
+  --base-surface: #f7f4ee;
+  --base-panel: #fbf9f5;
+  --base-panel-soft: #f1ede5;
+  --base-panel-strong: #e6e0d4;
+  --base-editor: #fdfbf7;
+
+  --app-text: #1d2b3a;
+  --muted-text: #5f6b78;
+  --app-border: #d6cfc1;
+  --app-accent: #13777a;
+
+  --editor-text: #1b2836;
+  --editor-muted: #66717d;
+  --editor-code: #f1ede5;
+  --editor-code-border: #ddd5c6;
+
+  --code-header: #ebe6dc;
+  --code-gutter: #a59f92;
+  --code-kw: #a2485d;
+  --code-str: #3f7d4f;
+  --code-num: #a8601f;
+  --code-comment: #8f9094;
+  --code-fn: #1d5f9e;
+  --code-type: #8a6a12;
+  --code-attr: #13777a;
+  --code-punc: #4f5966;
+  --code-var: #b0413e;
+  --code-meta: #2c6fb3;
+
+  --now-indicator: #d63b3b;
+}
+
+/* -------------------------------------------------- Shared, both schemes */
+:root[data-scheme] {
+  /* Slightly softer corners than the default, still scaled by the user's
+     Corners setting (MindOs multiplies these by --radius-scale itself). */
+  --radius-panel: calc(0.9rem * var(--radius-scale, 1));
+  --radius-control: calc(0.55rem * var(--radius-scale, 1));
+}
